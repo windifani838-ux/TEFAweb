@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMKN 1 Gondang - Program Studi</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom,#9ca3af,#374151);
+  margin:0;
+  color:white;
+}
+
+header {
+  text-align:center;
+  padding:20px 10px;
+}
+
+.logo-judul {
+  width:120px;
+  display:block;
+  margin:auto;
+  margin-bottom:10px;
+}
+
+.judul {
+  font-size:28px;
+  font-weight:700;
+  margin:5px 0;
+}
+
+.info {
+  font-size:14px;
+  margin:3px 0;
+}
+
+.container {
+  width:90%;
+  margin:auto;
+}
+
+.card {
+  display:flex;
+  flex-direction:column;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(5px);
+  border-radius:15px;
+  padding:20px;
+  margin:20px 0;
+  box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+.programs {
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.prog {
+  display:flex;
+  background:rgba(255,255,255,0.15);
+  padding:15px;
+  border-radius:10px;
+}
+
+.prog img {
+  width:200px;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-right:15px;
+}
+
+.prog p {
+  font-size:14px;
+  text-align:justify;
+}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:10px;
+}
+
+.photo {
+  background:white;
+  color:black;
+  padding:30px;
+  text-align:center;
+  border-radius:10px;
+}
+
+footer {
+  text-align:center;
+  padding:20px;
+  font-size:14px;
+}
+
+button {
+  padding:8px 12px;
+  border:none;
+  border-radius:6px;
+  margin-right:8px;
+  cursor:pointer;
+}
+
+.btn-primary {
+  background:white;
+  color:#374151;
+}
+
+.btn-outline {
+  background:transparent;
+  border:1px solid white;
+  color:white;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  top:0; left:0; right:0; bottom:0;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal.open { display:flex; }
+
+.modal .box {
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:10px;
+  width:90%;
+  max-width:600px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+table th, table td {
+  border:1px solid #ccc;
+  padding:6px;
+  text-align:left;
+  font-size:14px;
+}
+
+ </style>
+</head>
+
+<body>
+
+<header>
+<img src="logo sekolah.png" class="logo-judul">
+<div class="judul">Program Studi SMKN 1 Gondang</div>
+<div class="info">
+Alamat: Jl. Raya Gondang, Nganjuk, Jawa Timur | Email: smkn1gondang@gmail.com | Telepon: 0358-123456 | Kode Pos: 64472
+</div>
+</header>
+
+<main class="container" id="home">
+
+<section class="card">
+<p style="text-align:center;">
+Kami menghadirkan 7 jurusan vokasi unggulan yang memadukan praktik lapangan, teknologi modern, dan jiwa kewirausahaan agar lulusan siap kerja dan berwirausaha.
+</p>
+
+<div style="text-align:center;margin-top:10px;">
+<button class="btn-primary" id="btn-preview">Preview Website</button>
+<button class="btn-outline" id="btn-download">Unduh Data</button>
+<button class="btn-outline" id="btn-contact">Kontak Sekolah</button>
+</div>
+</section>
+
+<section id="program">
+<div class="card">
+<h2>Daftar Jurusan</h2>
+<div class="programs">
+<div class="prog">
+<img src="atph.jpg">
+<div>
+<h3>1. ATPH</h3>
+<p>Jurusan ATPH, yang dipimpin oleh Pak Achmadi, SP, mempelajari budidaya tanaman pangan dan hortikultura secara intensif dan modern. Siswa belajar mulai dari pengolahan lahan, teknik penanaman, pemeliharaan, pengendalian hama, hingga proses panen dan pascapanen dengan metode yang efektif dan terbarukan.</p>
+</div>
+</div>
+<div class="prog">
+<img src="aphp.jpg">
+<div>
+<h3>2. APHP</h3>
+<p>Jurusan APHP dipimpin oleh Bu Binarti Agustina, S.PTP. Di jurusan ini, siswa mempelajari cara mengolah hasil pertanian menjadi produk pangan bernilai tambah, termasuk teknik pengolahan, pengemasan, penyimpanan, hingga strategi pemasaran. Jurusan ini juga membekali siswa dengan keterampilan wirausaha.</p>
+</div>
+</div>
+<div class="prog">
+<img src="mp.jpg">
+<div>
+<h3>3. MP</h3>
+<p>Jurusan MP dipimpin oleh Pak Mochamad Dardiri, S.Tr.P. Fokus utamanya adalah teknologi dan alat mesin pertanian (alsintan). Siswa belajar mengoperasikan, merawat, dan memperbaiki mesin-mesin pertanian untuk meningkatkan efisiensi budidaya, panen, dan pascapanen.</p>
+</div>
+</div>
+<div class="prog">
+<img src="tkj.jpg">
+<div>
+<h3>4. TKJ</h3>
+<p>Jurusan TKJ, di bawah kepemimpinan Bu Ayu Milati Nur Azizah, S.Kom, mempelajari perakitan komputer, instalasi dan konfigurasi jaringan, perbaikan perangkat keras, hingga dasar pemrograman dan keamanan jaringan. Jurusan ini mempersiapkan siswa untuk terjun ke dunia IT modern.</p>
+</div>
+</div>
+<div class="prog">
+<img src="tbsm.jpg">
+<div>
+<h3>5. TSM</h3>
+<p>Jurusan TSM dipimpin oleh Pak Priyo Wahyudi, S.Pd. Siswa belajar perawatan, perbaikan, dan modifikasi sepeda motor secara mendalam. Materi mencakup sistem mesin, kelistrikan, transmisi, serta rangka dan suspensi sesuai perkembangan teknologi otomotif.</p>
+</div>
+</div>
+<div class="prog">
+<img src="tkr.jpg">
+<div>
+<h3>6. TKR</h3>
+<p>Jurusan TKR, dengan Pak Helmi Adam Julio, S.T., Gr. sebagai kepala jurusan, mempelajari perawatan dan perbaikan kendaraan ringan seperti mobil. Siswa mempelajari sistem mesin, kelistrikan, AC, hingga diagnosis kerusakan pada sasis dan komponen lainnya.</p>
+</div>
+</div>
+<div class="prog">
+<img src="atu.jpg">
+<div>
+<h3>7. ATU</h3>
+<p>Jurusan ATU dipimpin oleh Bu Sundari, S.Pd., S.Pt. Di jurusan ini, siswa belajar mengelola peternakan unggas mulai dari manajemen kandang, pemberian pakan, kesehatan ternak, pembibitan, hingga pemasaran produk unggas secara profesional.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+
+<section id="contact">
+<div class="card">
+<h2>Kontak</h2>
+<p>Untuk informasi lebih lanjut silakan hubungi sekolah.</p>
+<input placeholder="Nama" style="padding:8px;margin:5px 0;border-radius:6px;border:none;width:100%">
+<input placeholder="Email / Telp" style="padding:8px;margin:5px 0;border-radius:6px;border:none;width:100%">
+<textarea placeholder="Pesan" style="padding:8px;margin:5px 0;border-radius:6px;border:none;width:100%"></textarea>
+<br>
+<button class="btn-primary">Kirim Pesan</button>
+</div>
+</section>
+
+</main>
+
+<footer>
+© SMKN 1 Gondang
+</footer>
+
+<!-- Preview modal -->
+<div class="modal" id="modal">
+<div class="box">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h3>Preview Website</h3>
+<button id="close">Tutup</button>
+</div>
+<div style="margin-top:8px">
+<p style="margin:0 0 8px 0">Ringkasan jurusan:</p>
+<table>
+<thead><tr><th>No</th><th>Kode</th><th>Jurusan</th><th>Ringkasan</th></tr></thead>
+<tbody id="tbl-body"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<script>
+const programs = [
+  {kode:'ATPH',nama:'Agribisnis Tanaman Pangan & Hortikultura',desc:'Budidaya tanaman pangan dan hortikultura modern.'},
+  {kode:'APHP',nama:'Agribisnis Pengolahan Hasil Pertanian',desc:'Pengolahan hasil pertanian jadi produk bernilai tambah.'},
+  {kode:'MP',nama:'Mekanisasi Pertanian',desc:'Penerapan alat & mesin pertanian efisien.'},
+  {kode:'TKJ',nama:'Teknik Komputer & Jaringan',desc:'Perakitan komputer, instalasi jaringan, dasar pemrograman.'},
+  {kode:'TSM',nama:'Teknik Sepeda Motor',desc:'Perawatan & modifikasi sepeda motor.'},
+  {kode:'TKR',nama:'Teknik Kendaraan Ringan',desc:'Perawatan & perbaikan mobil.'},
+  {kode:'ATU',nama:'Agribisnis Ternak Unggas',desc:'Manajemen & pemasaran peternakan unggas.'}
+];
+
+// Populate preview table
+const tbody = document.getElementById('tbl-body');
+programs.forEach((p,i)=>{
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${i+1}</td><td>${p.kode}</td><td>${p.nama}</td><td>${p.desc}</td>`;
+  tbody.appendChild(tr);
+});
+
+// Modal handlers
+const modal = document.getElementById('modal');
+document.getElementById('btn-preview').addEventListener('click',()=>{modal.classList.add('open')});
+document.getElementById('close').addEventListener('click',()=>{modal.classList.remove('open')});
+
+// Download CSV
+document.getElementById('btn-download').addEventListener('click',()=>{
+  let csv = 'No,Kode,Jurusan,Deskripsi\n';
+  programs.forEach((p,i)=>{csv += `${i+1},${p.kode},"${p.nama}","${p.desc}"\n`});
+  const blob = new Blob([csv],{type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'Program_Studi_SMKN1_Gondang.csv';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+
+// Scroll to contact
+document.getElementById('btn-contact').addEventListener('click',()=>{
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+});
+</script>
+
+</body>
+</html>
