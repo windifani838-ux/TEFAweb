@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Program Studi - SMKN 1 Gondang Nganjuk</title>
+  <style>
+    :root{--bg:#f7fafc;--card:#ffffff;--accent:#0ea5a4;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--bg); color:#0f172a}
+    header{background:linear-gradient(90deg,#06b6d4, #0ea5a4); color:#fff; padding:2.25rem 1rem}
+    .container{max-width:1000px;margin:0 auto}
+    header h1{margin:0;font-size:1.45rem}
+    header p{margin:.4rem 0 0; opacity:.95}
+    .controls{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+    .search{flex:1;min-width:190px}
+    input[type=text],select{width:100%;padding:.6rem .8rem;border-radius:.6rem;border:1px solid rgba(15,23,42,.06);font-size:.95rem}
+    main{padding:1.25rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+    .card{background:var(--card);border-radius:12px;padding:1rem;box-shadow:0 6px 18px rgba(2,6,23,.06);display:flex;flex-direction:column;gap:.5rem}
+    .card h3{margin:0;font-size:1.05rem}
+    .tag{display:inline-block;padding:.18rem .45rem;border-radius:999px;font-size:.78rem;background:#eef2f2;color:#064e4e}
+    .meta{font-size:.86rem;color:var(--muted)}
+    .desc{font-size:.92rem;color:#0f172a;margin-top:.4rem;line-height:1.4}
+    footer{text-align:center;padding:1rem;color:var(--muted);font-size:.88rem}
+    @media (min-width:700px){header h1{font-size:1.8rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Program Studi — SMKN 1 Gondang Nganjuk</h1>
+      <p>Daftar jurusan beserta ringkasan singkat, cocok untuk ditaruh di halaman profil sekolah atau aplikasi pengenalan.</p>
+      <div class="controls">
+        <div class="search">
+          <input id="search" type="text" placeholder="Cari jurusan... (contoh: ATPH, Teknik, Bisnis)" />
+        </div>
+        <div style="width:180px">
+          <select id="filter">
+            <option value="all">Semua Jurusan</option>
+            <option value="agribisnis">Agribisnis</option>
+            <option value="teknik">Teknik</option>
+            <option value="multimedia">Multimedia & Kreatif</option>
+            <option value="bisnis">Bisnis & Manajemen</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="list" class="grid">
+      <!-- Cards akan diisi lewat JavaScript -->
+    </section>
+  </main>
+
+  <footer>
+    Dibuat untuk demo halaman Program Studi — buka file ini di Acode atau browser. 🤍
+  </footer>
+
+  <script>
+    const jurusan = [
+      {
+        kode: 'ATPH',
+        nama: 'Agribisnis Tanaman Pangan dan Hortikultura (ATPH)',
+        kategori: 'agribisnis',
+        ringkasan: 'Mempelajari budidaya tanaman pangan dan hortikultura secara intensif dan modern, mulai produksi hingga pascapanen.'
+      },
+      {
+        kode: 'APHP',
+        nama: 'Agribisnis Pengolahan Hasil Pertanian (APHP)',
+        kategori: 'agribisnis',
+        ringkasan: 'Mengolah hasil pertanian menjadi produk bernilai tambah, mencakup pengolahan, pengemasan, pemasaran, serta keterampilan kewirausahaan.'
+      },
+      {
+        kode: 'MP',
+        nama: 'Mekanisasi Pertanian (MP)',
+        kategori: 'agribisnis',
+        ringkasan: 'Fokus pada penggunaan teknologi dan mesin pertanian (alsintan) untuk meningkatkan efisiensi budidaya, panen, dan pascapanen.'
+      },
+      {
+        kode: 'TKJ',
+        nama: 'Teknik Komputer dan Jaringan (TKJ)',
+        kategori: 'teknik',
+        ringkasan: 'Mempelajari perakitan komputer, perbaikan, instalasi jaringan, konfigurasi server, dan dasar pemrograman.'
+      },
+      {
+        kode: 'TSM',
+        nama: 'Teknik Sepeda Motor (TSM)',
+        kategori: 'teknik',
+        ringkasan: 'Perawatan, perbaikan, dan modifikasi sepeda motor: mesin, kelistrikan, suspensi, transmisi, hingga diagnosa kerusakan.'
+      },
+      {
+        kode: 'TKR',
+        nama: 'Teknik Kendaraan Ringan (TKR)',
+        kategori: 'teknik',
+        ringkasan: 'Belajar perawatan dan perbaikan mobil: sistem mesin, kelistrikan, AC, rem, suspensi, transmisi, dan servis umum.'
+      },
+      {
+        kode: 'ATU',
+        nama: 'Agribisnis Ternak Unggas (ATU)',
+        kategori: 'agribisnis',
+        ringkasan: 'Belajar pengelolaan usaha peternakan unggas secara menyeluruh, mulai produksi, kesehatan ternak, pakan, hingga pemasaran.'
+      }
+    ];
+
+    const listEl = document.getElementById('list');
+    const searchEl = document.getElementById('search');
+    const filterEl = document.getElementById('filter');
+
+    function render(items){
+      listEl.innerHTML = items.map(j => `
+        <article class="card" data-kategori="${j.kategori}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h3>${j.nama}</h3>
+            <span class="tag">${j.kode}</span>
+          </div>
+          <div class="meta">Kategori: ${capitalize(j.kategori)}</div>
+          <p class="desc">${j.ringkasan}</p>
+        </article>
+      `).join('');
+    }
+
+    function capitalize(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+    function applyFilters(){
+      const q = searchEl.value.trim().toLowerCase();
+      const f = filterEl.value;
+      const filtered = jurusan.filter(j => {
+        const matchQ = (j.nama + ' ' + j.kode + ' ' + j.ringkasan).toLowerCase().includes(q);
+        const matchF = f === 'all' ? true : j.kategori === f;
+        return matchQ && matchF;
+      });
+      render(filtered);
+    }
+
+    searchEl.addEventListener('input', applyFilters);
+    filterEl.addEventListener('change', applyFilters);
+
+    // Inisialisasi
+    render(jurusan);
+  </script>
+</body>
+</html>
+
